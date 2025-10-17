@@ -393,7 +393,10 @@ def reweight(result, label=None, new_likelihood=None, new_prior=None,
     result.posterior["log_likelihood"] = new_log_likelihood_array
     result.posterior["log_prior"] = new_log_prior_array
 
+    result.original_posterior = deepcopy(result.posterior)
+    result.original_weights = weights
     result.posterior = rejection_sample(result.posterior, weights=weights)
+
     result.posterior = result.posterior.reset_index(drop=True)
     logger.info("Rejection sampling resulted in {} samples".format(len(result.posterior)))
     result.meta_data["reweighted_using_rejection_sampling"] = True
